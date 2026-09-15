@@ -1,0 +1,26 @@
+# Keep the build context lean: only Go sources + go.mod/go.sum are needed.
+.git
+.gitignore
+.github
+.vscode
+
+# Prebuilt binaries — never belong in the image.
+universal-bypass-tool
+universal-bypass-tool-*
+output/
+dist/
+
+# Local config & docs
+.env
+.env.local
+README.md
+README.ru.md
+LICENSE
+NOTICE
+COPYRIGHT
+docs/
+
+# Captures / artifacts
+*.pcap
+*.pcapng
+capture.txt

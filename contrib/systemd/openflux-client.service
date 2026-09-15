@@ -1,0 +1,21 @@
+# OpenFlux client — systemd unit (любой дистрибутив с systemd).
+# Установка:
+#   sudo cp contrib/systemd/openflux-client.service /etc/systemd/system/
+#   echo 'DOC_URL="https://..."' | sudo tee /etc/openflux/client.env
+#   sudo systemctl daemon-reload && sudo systemctl enable --now openflux-client
+# Без systemd: nohup openflux --client --url "$DOC_URL" --socks5 :1080 &
+[Unit]
+Description=OpenFlux client (SOCKS5 over pluggable transport)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/openflux/client.env
+ExecStart=/usr/local/bin/openflux --client --url=${DOC_URL} --socks5 :1080
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
