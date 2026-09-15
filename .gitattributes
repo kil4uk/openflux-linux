@@ -1,0 +1,9 @@
+* text=auto
+*.go text eol=lf
+*.sh text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+build_linux.sh text eol=lf
+install-linux.sh text eol=lf
+docker/entrypoint.sh text eol=lf
+contrib/systemd/*.service text eol=lf

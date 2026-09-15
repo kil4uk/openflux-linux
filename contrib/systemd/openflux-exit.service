@@ -1,0 +1,24 @@
+# OpenFlux exit-node — systemd unit (proxy-режим по умолчанию: без root-функций,
+# без iptables, работает на любом дистрибутиве с systemd).
+# Установка (на VPS):
+#   sudo cp contrib/systemd/openflux-exit.service /etc/systemd/system/
+#   echo 'DOC_URL="https://..."' | sudo tee /etc/openflux/exit.env
+#   sudo systemctl daemon-reload && sudo systemctl enable --now openflux-exit
+# Для cupsonline DOC_URL не нужен на старте: нода сама создаст комнаты и
+# напечатает base64-список в журнал (journalctl -u openflux-exit).
+# Без systemd: nohup openflux --exit-node --transport cupsonline &
+[Unit]
+Description=OpenFlux exit node (proxy mode)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/openflux/exit.env
+ExecStart=/usr/local/bin/openflux --exit-node --url=${DOC_URL}
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
